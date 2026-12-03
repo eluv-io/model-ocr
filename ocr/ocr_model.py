@@ -18,6 +18,7 @@ from .ocr import OCR
 class RuntimeConfig:
     w_thres: float = 0.8
     l_thres: float = 0.8
+    fps: float = 0.25
 
 class OCRModel(BatchFrameModel):
     def __init__(self, model_input_path: str, runtime_config: RuntimeConfig):
