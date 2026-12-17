@@ -107,8 +107,11 @@ class OCRModel(BatchFrameModel):
                 res.append([])
                 for tag in img['ocr']['tags']:
                     box = tag["box"]
-                    # limit to only x1, x2, y1, y2
-                    box = {"x1": box["x1"], "x2": box["x2"], "y1": box["y1"], "y2": box["y2"]}
+                    # box is a quad (x1,y1)..(x4,y4) clockwise from top-left;
+                    # reduce to its axis-aligned bounding box
+                    xs = [box[f"x{k}"] for k in range(1, 5)]
+                    ys = [box[f"y{k}"] for k in range(1, 5)]
+                    box = {"x1": min(xs), "x2": max(xs), "y1": min(ys), "y2": max(ys)}
                     text = tag["text"]
                     res[-1].append(FrameTag(tag=text, box=box))
 
