@@ -1,7 +1,10 @@
-FROM continuumio/miniconda3:latest
+# pinned -- newer minicondas may install weird pythons or other things
+FROM continuumio/miniconda3:25.1.1-0
 WORKDIR /elv
 
-RUN conda create -n mlpod python=3.8 -y
+# pin cpython version, and keep conda from overriding it
+RUN conda create -n mlpod -y "pkgs/main::python=3.8.20" && \
+    echo "pkgs/main::python 3.8.20" >> /opt/conda/envs/mlpod/conda-meta/pinned
 
 RUN apt-get update && apt-get install -y build-essential && apt-get install -y ffmpeg
 
@@ -18,6 +21,9 @@ COPY models ./models
 
 RUN mkdir ocr
 COPY setup.py .
+
+# check if miniconda still managed to install some weirdo python
+RUN /opt/conda/envs/mlpod/bin/python -c "import platform, sys; print(sys.version); assert platform.python_implementation() == 'CPython', platform.python_implementation()"
 
 RUN /opt/conda/envs/mlpod/bin/pip install .
 
