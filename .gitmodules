@@ -1,3 +1,6 @@
 [submodule "buildscripts"]
 	path = buildscripts
 	url = https://github.com/qluvio/buildscripts.git
+[submodule "models-test-files"]
+	path = models-test-files
+	url = git@github.com:qluvio/models-test-files
