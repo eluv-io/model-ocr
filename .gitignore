@@ -1,3 +1,4 @@
+version/
 models/*
 .cache/*
 test_output/*
